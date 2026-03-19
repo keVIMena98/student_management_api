@@ -1,0 +1,21 @@
+---
+version: 1.0
+configuration:
+  has_webserver: true
+  readonly_paths:
+    - app/tests.py
+    - manage.py
+  scoring:
+    command: virtualenv env1 && source env1/bin/activate && pip3 install -r requirements.txt && rm -rf unit.xml && python3 manage.py test
+    files:
+      - unit.xml
+  ide_config:
+    default_open_files:
+    - project/urls.py
+    - app/views.py
+    - app/serializers.py
+    - app/models.py
+    project_menu:
+      run: virtualenv env1 && source env1/bin/activate && pip3 install -r requirements.txt && python3 manage.py makemigrations && python3 manage.py migrate --run-syncdb && python3 manage.py runserver 0.0.0.0:8000
+      install: virtualenv env1 && source env1/bin/activate && pip3 install -r requirements.txt
+      test: virtualenv env1 && source env1/bin/activate && rm -rf unit.xml && python3 manage.py test
